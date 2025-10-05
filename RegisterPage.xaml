@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ServiceTrack.RegisterPage"
+             BackgroundColor="Transparent"
+             Title="Register">
+
+    <ContentPage.Background>
+        <!-- Elegant Gradient Background -->
+        <LinearGradientBrush EndPoint="0,1">
+            <GradientStop Color="#6a11cb" Offset="0.0" />
+            <GradientStop Color="#2575fc" Offset="1.0" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="25,60,25,25"
+            Spacing="25"
+            VerticalOptions="Center"
+            HorizontalOptions="Center">
+
+            <!-- App Logo or Title -->
+            <Label Text="TrackMate"
+                   FontSize="34"
+                   FontAttributes="Bold"
+                   TextColor="White"
+                   HorizontalOptions="Center" />
+
+            <!-- Card Container -->
+            <Frame Padding="30"
+                   CornerRadius="25"
+                   BackgroundColor="White"
+                   HasShadow="True"
+                   WidthRequest="320"
+                   Opacity="0"
+                   TranslationY="20"
+                   x:Name="FormCard">
+
+                <VerticalStackLayout Spacing="15">
+
+                    <Entry x:Name="UsernameEntry"
+                           Placeholder="Full Name"
+                           TextColor="Black"
+                           PlaceholderColor="#999"
+                           FontSize="16" />
+
+                    <Entry x:Name="EmailEntry"
+                           Placeholder="Email Address"
+                           TextColor="Black"
+                           PlaceholderColor="#999"
+                           Keyboard="Email"
+                           FontSize="16" />
+
+                    <Entry x:Name="PhoneEntry"
+                           Placeholder="Phone Number"
+                           TextColor="Black"
+                           PlaceholderColor="#999"
+                           Keyboard="Telephone"
+                           FontSize="16" />
+
+                    <Entry x:Name="PasswordEntry"
+                           Placeholder="Password"
+                           TextColor="Black"
+                           PlaceholderColor="#999"
+                           IsPassword="True"
+                           FontSize="16" />
+
+                    <Entry x:Name="ConfirmPasswordEntry"
+                           Placeholder="Confirm Password"
+                           TextColor="Black"
+                           PlaceholderColor="#999"
+                           IsPassword="True"
+                           FontSize="16" />
+
+                    <Picker x:Name="RolePicker"
+                            Title="Select Role"
+                            TitleColor="#999"
+                            TextColor="Black"
+                            FontSize="16"
+                            BackgroundColor="#f3f3f3"
+                            Margin="0,5,0,0">
+                        <Picker.ItemsSource>
+                            <x:Array Type="{x:Type x:String}">
+                                <x:String>Shopkeeper</x:String>
+                                <x:String>Customer</x:String>
+                            </x:Array>
+                        </Picker.ItemsSource>
+                    </Picker>
+
+                    <Button x:Name="RegisterButton"
+                            Text="Register"
+                            BackgroundColor="#2575fc"
+                            TextColor="White"
+                            FontSize="18"
+                            FontAttributes="Bold"
+                            CornerRadius="25"
+                            HeightRequest="50"
+                            Clicked="OnRegisterClicked"
+                            Pressed="RegisterButton_Pressed"
+                            Released="RegisterButton_Released" />
+
+                    <Label Text="Already have an account? Login"
+                           TextColor="#2575fc"
+                           FontSize="14"
+                           HorizontalOptions="Center">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnLoginTapped" />
+                        </Label.GestureRecognizers>
+                    </Label>
+                </VerticalStackLayout>
+            </Frame>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ServiceTrack.ServiceDetailsPage"
+             Title="ServiceDetailsPage">
+    <VerticalStackLayout Padding="20">
+        <Label Text="Service Details" FontSize="24" HorizontalOptions="Center" />
+
+        <Label Text="Title:" />
+        <Entry x:Name="TitleEntry" />
+
+        <Label Text="Description:" />
+        <Editor x:Name="DescriptionEditor" AutoSize="TextChanges" />
+
+        <Label Text="Status:" />
+        <Picker x:Name="StatusPicker">
+            <Picker.Items>
+                <x:String>Pending</x:String>
+                <x:String>Completed</x:String>
+            </Picker.Items>
+        </Picker>
+
+        <Button Text="Update" Clicked="OnUpdateClicked" />
+        <Button Text="Delete" BackgroundColor="Red" TextColor="White" Clicked="OnDeleteClicked" />
+    </VerticalStackLayout>
+</ContentPage>

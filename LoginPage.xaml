@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ServiceTrack.LoginPage"
+             Title="Login"
+             BackgroundColor="#f5f6fa">
+
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#3B82F6" Offset="0.0" />
+            <GradientStop Color="#9333EA" Offset="1.0" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="30" Spacing="25" VerticalOptions="CenterAndExpand">
+
+            <!-- App Title -->
+            <Label Text="TrackMate"
+                   FontSize="36"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   TextColor="White"
+                   Margin="0,20,0,10"/>
+
+            <Label Text="Login to continue"
+                   FontSize="18"
+                   HorizontalOptions="Center"
+                   TextColor="White"
+                   Margin="0,0,0,20"/>
+
+            <!-- Login Card -->
+            <Frame BackgroundColor="White"
+                   CornerRadius="25"
+                   HasShadow="True"
+                   Padding="25"
+                   Margin="0,0,0,20">
+
+                <VerticalStackLayout Spacing="15">
+
+                    <!-- Mobile Number -->
+                    <Label Text="Mobile Number"
+                           FontSize="16"
+                           TextColor="#374151"/>
+                    <Entry x:Name="PhoneEntry"
+                           Placeholder="Enter mobile number"
+                           Keyboard="Telephone"
+                           PlaceholderColor="#9CA3AF"
+                           TextColor="Black"
+                           FontSize="16"
+                           BackgroundColor="#F3F4F6"
+                           HeightRequest="45"
+                           Margin="0,0,0,10"/>
+
+                    <!-- Password -->
+                    <Label Text="Password"
+                           FontSize="16"
+                           TextColor="#374151"/>
+                    <Entry x:Name="PasswordEntry"
+                           Placeholder="Enter password"
+                           IsPassword="True"
+                           PlaceholderColor="#9CA3AF"
+                           TextColor="Black"
+                           FontSize="16"
+                           BackgroundColor="#F3F4F6"
+                           HeightRequest="45"
+                           Margin="0,0,0,20"/>
+
+                    <!-- Login Button -->
+                    <Button Text="Login"
+                            Clicked="OnLoginClicked"
+                            BackgroundColor="#3B82F6"
+                            TextColor="White"
+                            FontSize="18"
+                            CornerRadius="25"
+                            HeightRequest="50"
+                            Margin="0,10,0,0"/>
+
+                    <!-- Register Redirect -->
+                    <HorizontalStackLayout HorizontalOptions="Center" Margin="0,20,0,0">
+                        <Button Text="Don’t have an account?"
+                               TextColor="#6B7280"
+                                BackgroundColor="Transparent"/>
+                        <Button Text="Register"
+                                Clicked="OnRegisterClicked"
+                                TextColor="#9333EA"
+                                FontAttributes="Bold"
+                                BackgroundColor="Transparent"/>
+                    </HorizontalStackLayout>
+
+                </VerticalStackLayout>
+            </Frame>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

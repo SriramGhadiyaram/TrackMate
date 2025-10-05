@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<toolkit:Popup
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+    x:Class="ServiceTrack.ServiceDetailPopup">
+
+    <Frame BackgroundColor="White"
+           CornerRadius="20"
+           HasShadow="True"
+           Padding="20"
+           WidthRequest="350">
+
+        <VerticalStackLayout Spacing="15">
+
+            <Label x:Name="ItemNameLabel" FontSize="20" FontAttributes="Bold" TextColor="Black"/>
+            <Label x:Name="CustomerNameLabel" FontSize="16" TextColor="DimGrey"/>
+            <Label x:Name="CustomerPhoneLabel" FontSize="16" TextColor="BlueViolet"/>
+            <Label x:Name="DescriptionLabel" FontSize="14" TextColor="Black"/>
+            <Label x:Name="TotalAmountLabel" FontSize="16" TextColor="Black"/>
+            <Label x:Name="AdvanceLabel" FontSize="16" TextColor="Green"/>
+            <Label x:Name="RemainingLabel" FontSize="16" TextColor="Red"/>
+            <Label x:Name="DeadlineLabel" FontSize="14" FontAttributes="Bold" TextColor="Red"/>
+            <Picker x:Name="StatusPicker" Title="Change Status" TitleColor="Black" TextColor="Black" BackgroundColor="AntiqueWhite">
+                <Picker.Items>
+                    <x:String>Pending</x:String>
+                    <x:String>In Progress</x:String>
+                    <x:String>Completed</x:String>
+                </Picker.Items>
+            </Picker>
+
+            <Button Text="Save Status" Clicked="OnSaveStatusClicked" BackgroundColor="#3B82F6" TextColor="White" CornerRadius="25"/>
+            <Button Text="Close" Clicked="OnCloseClicked" BackgroundColor="#E5E7EB" TextColor="Black" CornerRadius="25"/>
+
+        </VerticalStackLayout>
+    </Frame>
+</toolkit:Popup>

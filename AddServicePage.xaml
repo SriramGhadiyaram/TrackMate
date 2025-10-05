@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:sys="clr-namespace:System;assembly=netstandard"
+             x:Class="ServiceTrack.AddServicePage"
+             Title="Add Service">
+
+    <!-- Gradient Background -->
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#4F46E5" Offset="0.0" />
+            <GradientStop Color="#9333EA" Offset="1.0" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="25" Spacing="20">
+
+            <!-- Header -->
+            <Label Text="Add New Service"
+                   FontSize="30"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   TextColor="White"
+                   Margin="0,25,0,15" />
+
+            <!-- Card Layout -->
+            <Frame BackgroundColor="White"
+                   CornerRadius="25"
+                   HasShadow="True"
+                   Padding="25">
+
+                <VerticalStackLayout Spacing="18">
+
+                    <!-- Customer Name -->
+                    <VerticalStackLayout>
+                        <Label Text="Customer Name" FontAttributes="Bold" TextColor="#444" />
+                        <Entry x:Name="CustomerNameEntry"
+                               Placeholder="Customer Name"
+                               PlaceholderColor="#999"
+                               TextColor="Black"
+                               BackgroundColor="#F8F9FB"
+                               HeightRequest="45"
+                               Margin="0,5,0,0"
+                               HorizontalOptions="Fill" />
+                    </VerticalStackLayout>
+
+                    <!-- Customer Phone -->
+                    <VerticalStackLayout>
+                        <Label Text="Customer Phone" FontAttributes="Bold" TextColor="#444" />
+                        <Entry x:Name="PhoneEntry"
+                               Placeholder="Customer Phone"
+                               Keyboard="Telephone"
+                               PlaceholderColor="#999"
+                               TextColor="Black"
+                               BackgroundColor="#F8F9FB"
+                               HeightRequest="45"
+                               Margin="0,5,0,0" />
+                    </VerticalStackLayout>
+
+                    <!-- Item Name -->
+                    <VerticalStackLayout>
+                        <Label Text="Item Name" FontAttributes="Bold" TextColor="#444" />
+                        <Entry x:Name="ItemEntry"
+                               Placeholder="Item Name"
+                               PlaceholderColor="#999"
+                               TextColor="Black"
+                               BackgroundColor="#F8F9FB"
+                               HeightRequest="45"
+                               Margin="0,5,0,0" />
+                    </VerticalStackLayout>
+
+                    <!-- Description -->
+                    <VerticalStackLayout>
+                        <Label Text="Description" FontAttributes="Bold" TextColor="#444" />
+                        <Editor x:Name="DescriptionEditor"
+                                Placeholder="Description"
+                                PlaceholderColor="#999"
+                                TextColor="Black"
+                                BackgroundColor="#F8F9FB"
+                                AutoSize="TextChanges"
+                                HeightRequest="80"
+                                Margin="0,5,0,0" />
+                    </VerticalStackLayout>
+
+                    <!-- Deadline -->
+                    <VerticalStackLayout>
+                        <Label Text="Deadline" FontAttributes="Bold" TextColor="#444" />
+                        <DatePicker x:Name="DeadlinePicker"
+                                    Date="{x:Static sys:DateTime.Now}"
+                                    Margin="0,5,0,0"
+                                    TextColor="Black"
+                                    BackgroundColor="#F8F9FB" />
+                    </VerticalStackLayout>
+
+                    <!-- Total Amount -->
+                    <VerticalStackLayout>
+                        <Label Text="Total Amount (₹)" FontAttributes="Bold" TextColor="#444" />
+                        <Entry x:Name="TotalAmountEntry"
+                               Placeholder="Total Amount"
+                               Keyboard="Numeric"
+                               PlaceholderColor="#999"
+                               TextColor="Black"
+                               BackgroundColor="#F8F9FB"
+                               HeightRequest="45"
+                               Margin="0,5,0,0" />
+                    </VerticalStackLayout>
+
+                    <!-- Advance Paid -->
+                    <VerticalStackLayout>
+                        <Label Text="Advance Paid (₹)" FontAttributes="Bold" TextColor="#444" />
+                        <Entry x:Name="AdvanceEntry"
+                               Placeholder="Advance Paid"
+                               Keyboard="Numeric"
+                               PlaceholderColor="#999"
+                               TextColor="Black"
+                               BackgroundColor="#F8F9FB"
+                               HeightRequest="45"
+                               Margin="0,5,0,0" />
+                    </VerticalStackLayout>
+
+                    <!-- Balance / Remaining Amount -->
+                    <Label x:Name="BalanceLabel"
+                           Text="Balance: ₹0.00"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="Green"
+                           HorizontalOptions="Center"
+                           Margin="0,15,0,5" />
+
+                    <!-- Timestamp -->
+                    <Label x:Name="TimestampLabel"
+                           Text=""
+                           FontSize="13"
+                           TextColor="#777"
+                           HorizontalOptions="Center"
+                           Margin="0,0,0,10"/>
+
+                    <!-- Save Button -->
+                    <Button Text="Save Service"
+                            Clicked="OnSaveClicked"
+                            BackgroundColor="#4F46E5"
+                            TextColor="White"
+                            CornerRadius="25"
+                            HeightRequest="50"
+                            FontAttributes="Bold" />
+
+                </VerticalStackLayout>
+            </Frame>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
