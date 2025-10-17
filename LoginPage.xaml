@@ -7,89 +7,117 @@
 
     <ContentPage.Background>
         <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-            <GradientStop Color="#3B82F6" Offset="0.0" />
-            <GradientStop Color="#9333EA" Offset="1.0" />
+            <GradientStop Color="LightCyan" Offset="0.0" />
+            <GradientStop Color="SkyBlue" Offset="1.0" />
+            <GradientStop Color="FloralWhite" Offset="1.0" />
         </LinearGradientBrush>
     </ContentPage.Background>
 
     <ScrollView>
-        <VerticalStackLayout Padding="30" Spacing="25" VerticalOptions="CenterAndExpand">
+        <Grid>
+            <!-- Decorative Images in Corners -->
+            <Image Source="left_decor.png"
+                   Aspect="AspectFit"
+                   Opacity="0.9"
+                   HeightRequest="100"
+                   WidthRequest="100"
+                   Margin="10"
+                   HorizontalOptions="Start"
+                   VerticalOptions="Start"
+                   ZIndex="0"/>
 
-            <!-- App Title -->
-            <Label Text="TrackMate"
-                   FontSize="36"
-                   FontAttributes="Bold"
-                   HorizontalOptions="Center"
-                   TextColor="White"
-                   Margin="0,20,0,10"/>
+            <Image Source="right_decor.png"
+                   Aspect="AspectFit"
+                   Opacity="0.9"
+                   HeightRequest="100"
+                   WidthRequest="100"
+                   Margin="10"
+                   HorizontalOptions="End"
+                   VerticalOptions="Start"
+                   ZIndex="0"/>
 
-            <Label Text="Login to continue"
-                   FontSize="18"
-                   HorizontalOptions="Center"
-                   TextColor="White"
-                   Margin="0,0,0,20"/>
+            <!-- Main Content -->
+            <VerticalStackLayout Padding="30"
+                                 Spacing="25"
+                                 VerticalOptions="CenterAndExpand"
+                                 ZIndex="1">
 
-            <!-- Login Card -->
-            <Frame BackgroundColor="White"
-                   CornerRadius="25"
-                   HasShadow="True"
-                   Padding="25"
-                   Margin="0,0,0,20">
+                <!-- App Title -->
+                <Label Text="TrackMate"
+                       FontSize="36"
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center"
+                       TextColor="Black"
+                       Margin="0,40,0,10"/>
 
-                <VerticalStackLayout Spacing="15">
+                <Label Text="Login to continue"
+                       FontSize="18"
+                       HorizontalOptions="Center"
+                       TextColor="Black"
+                       Margin="0,0,0,20"/>
 
-                    <!-- Mobile Number -->
-                    <Label Text="Mobile Number"
-                           FontSize="16"
-                           TextColor="#374151"/>
-                    <Entry x:Name="PhoneEntry"
-                           Placeholder="Enter mobile number"
-                           Keyboard="Telephone"
-                           PlaceholderColor="#9CA3AF"
-                           TextColor="Black"
-                           FontSize="16"
-                           BackgroundColor="#F3F4F6"
-                           HeightRequest="45"
-                           Margin="0,0,0,10"/>
+                <!-- Login Card -->
+                <Frame BackgroundColor="White"
+                       CornerRadius="25"
+                       HasShadow="True"
+                       Padding="25"
+                       Margin="0,0,0,20">
 
-                    <!-- Password -->
-                    <Label Text="Password"
-                           FontSize="16"
-                           TextColor="#374151"/>
-                    <Entry x:Name="PasswordEntry"
-                           Placeholder="Enter password"
-                           IsPassword="True"
-                           PlaceholderColor="#9CA3AF"
-                           TextColor="Black"
-                           FontSize="16"
-                           BackgroundColor="#F3F4F6"
-                           HeightRequest="45"
-                           Margin="0,0,0,20"/>
+                    <VerticalStackLayout Spacing="15">
 
-                    <!-- Login Button -->
-                    <Button Text="Login"
-                            Clicked="OnLoginClicked"
-                            BackgroundColor="#3B82F6"
-                            TextColor="White"
-                            FontSize="18"
-                            CornerRadius="25"
-                            HeightRequest="50"
-                            Margin="0,10,0,0"/>
+                        <!-- Mobile Number -->
+                        <Label Text="Mobile Number"
+                               FontSize="16"
+                               TextColor="#374151"/>
+                        <Entry x:Name="PhoneEntry"
+                               Placeholder="Enter mobile number"
+                               Keyboard="Telephone"
+                               PlaceholderColor="#9CA3AF"
+                               TextColor="Black"
+                               FontSize="16"
+                               BackgroundColor="#F3F4F6"
+                               HeightRequest="45"
+                               Margin="0,0,0,10"/>
 
-                    <!-- Register Redirect -->
-                    <HorizontalStackLayout HorizontalOptions="Center" Margin="0,20,0,0">
-                        <Button Text="Don’t have an account?"
-                               TextColor="#6B7280"
-                                BackgroundColor="Transparent"/>
-                        <Button Text="Register"
-                                Clicked="OnRegisterClicked"
-                                TextColor="#9333EA"
-                                FontAttributes="Bold"
-                                BackgroundColor="Transparent"/>
-                    </HorizontalStackLayout>
+                        <!-- Password -->
+                        <Label Text="Password"
+                               FontSize="16"
+                               TextColor="#374151"/>
+                        <Entry x:Name="PasswordEntry"
+                               Placeholder="Enter password"
+                               IsPassword="True"
+                               PlaceholderColor="#9CA3AF"
+                               TextColor="Black"
+                               FontSize="16"
+                               BackgroundColor="#F3F4F6"
+                               HeightRequest="45"
+                               Margin="0,0,0,20"/>
 
-                </VerticalStackLayout>
-            </Frame>
-        </VerticalStackLayout>
+                        <!-- Login Button -->
+                        <Button Text="Login"
+                                Clicked="OnLoginClicked"
+                                BackgroundColor="#3B82F6"
+                                TextColor="White"
+                                FontSize="18"
+                                CornerRadius="25"
+                                HeightRequest="50"
+                                Margin="0,10,0,0"/>
+
+                        <!-- Register Redirect -->
+                        <HorizontalStackLayout HorizontalOptions="Center" Margin="0,20,0,0">
+                            <Button Text="Don’t have an account?"
+                                    TextColor="#6B7280"
+                                    BackgroundColor="Transparent"/>
+                            <Button Text="Register"
+                                    Clicked="OnRegisterClicked"
+                                    TextColor="#9333EA"
+                                    FontAttributes="Bold"
+                                    BackgroundColor="Transparent"/>
+                        </HorizontalStackLayout>
+
+                    </VerticalStackLayout>
+                </Frame>
+            </VerticalStackLayout>
+        </Grid>
     </ScrollView>
 </ContentPage>

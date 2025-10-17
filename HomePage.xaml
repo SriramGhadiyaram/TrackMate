@@ -1,106 +1,191 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="ServiceTrack.HomePage"
-             Title="Home">
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="ServiceTrack.HomePage"
+    Title="Home"
+    BackgroundColor="{DynamicResource Background1}">
 
-    <!-- Gradient Background -->
-    <ContentPage.Background>
-        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-            <GradientStop Color="#3B82F6" Offset="0.0" />
-            <GradientStop Color="#9333EA" Offset="1.0" />
-        </LinearGradientBrush>
-    </ContentPage.Background>
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <!-- Colors -->
+            <Color x:Key="Primary1">#3B82F6</Color>
+            <Color x:Key="Primary2">#9333EA</Color>
+            <Color x:Key="Accent">#10B981</Color>
+            <Color x:Key="Danger">#EF4444</Color>
+            <Color x:Key="CardBg">#FFFFFF</Color>
+            <Color x:Key="MutedText">#6B7280</Color>
+            <Color x:Key="Background1">#F6F9FF</Color>
 
-    <ScrollView>
-        <VerticalStackLayout Padding="30" Spacing="25">
+            <!-- Global font sizes -->
+            <OnPlatform x:Key="TitleSize" x:TypeArguments="x:Double">
+                <On Platform="iOS" Value="26" />
+                <On Platform="Android" Value="26" />
+                <On Platform="WinUI" Value="28" />
+            </OnPlatform>
 
-            <!-- Header -->
-            <Label x:Name="WelcomeLabel"
-               Text="Welcome!"
-               FontSize="26"
-               FontAttributes="Bold"
-               HorizontalOptions="Center"/>
+            <!-- Card/frame style -->
+            <Style x:Key="CardFrameStyle" TargetType="Frame">
+                <Setter Property="CornerRadius" Value="18" />
+                <Setter Property="HasShadow" Value="True" />
+                <Setter Property="Padding" Value="14" />
+                <Setter Property="BackgroundColor" Value="{StaticResource CardBg}" />
+                <Setter Property="Margin" Value="0" />
+            </Style>
 
-            <Label Text="Manage your services efficiently"
-                   FontSize="18"
-                   HorizontalOptions="Center"
-                   TextColor="White"
-                   Opacity="0.9"
-                   Margin="0,0,0,30"/>
+            <!-- Primary rounded button -->
+            <Style x:Key="PrimaryRoundedButton" TargetType="Button">
+                <Setter Property="CornerRadius" Value="18" />
+                <Setter Property="HeightRequest" Value="40" />
+                <Setter Property="WidthRequest" Value="120" />
+                <Setter Property="FontAttributes" Value="Bold" />
+            </Style>
 
-            <!-- Dashboard Cards -->
-            <Grid ColumnDefinitions="*,*"
-                  RowDefinitions="Auto,Auto"
-                  ColumnSpacing="20"
-                  RowSpacing="20"
-                  Padding="10">
+            <!-- Gradient header -->
+            <LinearGradientBrush x:Key="HeaderGradient" StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="LightCyan" Offset="0.0" />
+                <GradientStop Color="{StaticResource Primary1}" Offset="1.0" />
+            </LinearGradientBrush>
+        </ResourceDictionary>
+    </ContentPage.Resources>
 
-                <!-- View Services Card -->
-                <Frame Grid.Row="0" Grid.Column="0"
-                       BackgroundColor="White"
-                       CornerRadius="20"
-                       HasShadow="True"
-                       Padding="20">
-                    <VerticalStackLayout HorizontalOptions="Center" Spacing="10">
-                        <Image Source="services_icon.png" HeightRequest="60" WidthRequest="60"/>
-                        <Label Text="View Services"
-                               FontSize="18"
-                               FontAttributes="Bold"
-                               TextColor="#374151"
-                               HorizontalOptions="Center"/>
-                        <Button Text="Open"
-                                Clicked="OnViewServicesClicked"
-                                BackgroundColor="#3B82F6"
-                                TextColor="White"
-                                CornerRadius="20"
-                                HeightRequest="40"
-                                WidthRequest="120"
-                                HorizontalOptions="Center"/>
-                    </VerticalStackLayout>
-                </Frame>
+    <Grid RowDefinitions="Auto,*,Auto">
+        <!-- Top gradient header -->
+        <Grid Row="0" HeightRequest="170" Background="{StaticResource HeaderGradient}">
+            <Grid Padding="20" ColumnDefinitions="*,Auto">
+                <StackLayout Spacing="6">
+                    <Label x:Name="WelcomeLabel"
+                           Text="Welcome!"
+                           FontSize="{StaticResource TitleSize}"
+                           FontAttributes="Bold"
+                           TextColor="Black" />
+                    <Label Text="Manage your services efficiently"
+                           FontSize="14"
+                           TextColor="Black"
+                           Opacity="0.95"/>
+                </StackLayout>
 
-                <!-- Add New Service Card -->
-                <Frame Grid.Row="0" Grid.Column="1"
-                       BackgroundColor="White"
-                       CornerRadius="20"
-                       HasShadow="True"
-                       Padding="20">
-                    <VerticalStackLayout HorizontalOptions="Center" Spacing="10">
-                        <Image Source="add_icon.png" HeightRequest="60" WidthRequest="60"/>
-                        <Label Text="Add Service"
-                               FontSize="18"
-                               FontAttributes="Bold"
-                               TextColor="#374151"
-                               HorizontalOptions="Center"/>
-                        <Button Text="Add"
-                                Clicked="OnAddServiceClicked"
-                                BackgroundColor="#9333EA"
-                                TextColor="White"
-                                CornerRadius="20"
-                                HeightRequest="40"
-                                WidthRequest="120"
-                                HorizontalOptions="Center"/>
-                    </VerticalStackLayout>
-                </Frame>
-
-                <!-- Optional: Future card placeholders -->
-                <Frame Grid.Row="1" Grid.ColumnSpan="2"
-                       BackgroundColor="#ffffff20"
-                       BorderColor="black"
-                       CornerRadius="20"
-                       Padding="15"
-                       HasShadow="False">
-                    <VerticalStackLayout>
-                        <Label Text="Coming Soon..."
-                               FontSize="16"
-                               HorizontalOptions="Center"
-                               TextColor="Gray"
-                               FontAttributes="Italic"/>
-                    </VerticalStackLayout>
-                </Frame>
-
+                <!-- Logout icon -->
+                <VerticalStackLayout Grid.Column="1" HorizontalOptions="End" VerticalOptions="Start">
+                    <ImageButton x:Name="LogoutIcon"
+                                 Source="logout_icon.png"
+                                 BackgroundColor="Transparent"
+                                 HeightRequest="38"
+                                 WidthRequest="38"
+                                 Clicked="OnLogoutClicked"/>
+                </VerticalStackLayout>
             </Grid>
-        </VerticalStackLayout>
-    </ScrollView>
+
+            <BoxView
+                VerticalOptions="End"
+                HeightRequest="26"
+                BackgroundColor="{StaticResource Background1}"
+                CornerRadius="14,14,0,0"
+                Opacity="1"
+                Margin="0,0,0,-12"/>
+        </Grid>
+
+        <!-- Main content -->
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="20" Spacing="18">
+
+                <!-- Profile card -->
+                <HorizontalStackLayout Spacing="12" HorizontalOptions="FillAndExpand">
+                    <Frame Style="{StaticResource CardFrameStyle}" HorizontalOptions="FillAndExpand">
+                        <HorizontalStackLayout Spacing="12" VerticalOptions="Center">
+                            <Image Source="profile_small.png" HeightRequest="48" WidthRequest="48" />
+                            <VerticalStackLayout VerticalOptions="Center" Spacing="2">
+                                <Label x:Name="UsernamePreview" Text="User" FontAttributes="Bold" FontSize="16" TextColor="#111827"/>
+                                <Label Text="View or edit profile" FontSize="12" TextColor="{StaticResource MutedText}" />
+                            </VerticalStackLayout>
+                            <Button Text="Open"
+                                    Clicked="OnProfileClicked"
+                                    Style="{StaticResource PrimaryRoundedButton}"
+                                    BackgroundColor="{StaticResource Accent}"
+                                    TextColor="White"/>
+                        </HorizontalStackLayout>
+                    </Frame>
+                </HorizontalStackLayout>
+               
+
+                <!-- Dashboard grid -->
+                <Grid ColumnDefinitions="*,*"
+                      RowDefinitions="Auto,Auto"
+                      ColumnSpacing="14"
+                      RowSpacing="14">
+
+                    <!-- View Services -->
+                    <Frame Grid.Row="0" Grid.Column="0"
+                           x:Name="CardServices"
+                           Style="{StaticResource CardFrameStyle}">
+                        <VerticalStackLayout Spacing="10" HorizontalOptions="Center">
+                            <Image Source="services_icon.png" HeightRequest="64" WidthRequest="64" />
+                            <Label Text="View Services" FontSize="18" FontAttributes="Bold" HorizontalTextAlignment="Center" TextColor="#111827"/>
+                            <Button Text="Open"
+                                    Clicked="OnViewServicesClicked"
+                                    Style="{StaticResource PrimaryRoundedButton}"
+                                    BackgroundColor="{StaticResource Primary1}"
+                                    TextColor="White"/>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <!-- Add Service -->
+                    <Frame Grid.Row="0" Grid.Column="1"
+                           x:Name="CardAdd"
+                           Style="{StaticResource CardFrameStyle}">
+                        <VerticalStackLayout Spacing="10" HorizontalOptions="Center">
+                            <Image Source="add_icon.png" HeightRequest="64" WidthRequest="64" />
+                            <Label Text="Add Service" FontSize="18" FontAttributes="Bold" HorizontalTextAlignment="Center" TextColor="#111827"/>
+                            <Button Text="Create"
+                                    Clicked="OnAddServiceClicked"
+                                    Style="{StaticResource PrimaryRoundedButton}"
+                                    BackgroundColor="{StaticResource Primary2}"
+                                    TextColor="White"/>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <!-- Analytics -->
+                    <Frame Grid.Row="1" Grid.ColumnSpan="2"
+                           x:Name="CardAnalytics"
+                           Style="{StaticResource CardFrameStyle}">
+                        <VerticalStackLayout Spacing="10" HorizontalOptions="Center">
+                            <Image Source="analytics_icon.png" HeightRequest="64" WidthRequest="64" />
+                            <Label Text="Analytics" FontSize="18" FontAttributes="Bold" HorizontalTextAlignment="Center" TextColor="#111827"/>
+                            <Label Text="Service performance and insights"
+                                   FontSize="12"
+                                   TextColor="{StaticResource MutedText}"
+                                   HorizontalTextAlignment="Center"/>
+                            <Button Text="Open"
+                                    Clicked="OnAnalyticsClicked"
+                                    Style="{StaticResource PrimaryRoundedButton}"
+                                    BackgroundColor="BlueViolet"
+                                    TextColor="White"/>
+                        </VerticalStackLayout>
+                    </Frame>
+                </Grid>
+
+                <!-- Footer Tip -->
+                <Frame Style="{StaticResource CardFrameStyle}">
+                    <HorizontalStackLayout Spacing="12">
+                        <Image Source="lightbulb_icon.png" HeightRequest="36" WidthRequest="36"/>
+                        <VerticalStackLayout>
+                            <Label Text="Tip" FontAttributes="Bold"/>
+                            <Label Text="     Worlds first Service Tracking Application!"
+                                   HorizontalTextAlignment="Center"
+                                   FontSize="12"
+                                   TextColor="{StaticResource MutedText}"/>
+                        </VerticalStackLayout>
+                    </HorizontalStackLayout>
+                </Frame>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Bottom navigation -->
+        <Grid Row="2" BackgroundColor="White" Padding="8" ColumnDefinitions="*,*,*,*">
+            <Button Grid.Column="0" Clicked="OnHomeNavClicked" Text="Home"  BackgroundColor="Transparent" />
+            <Button Grid.Column="1" Clicked="OnServicesNavClicked" Text="Services" ImageSource="services_small.png" BackgroundColor="Transparent" />
+            <Button Grid.Column="2" Clicked="OnAddNavClicked" Text="Add" ImageSource="plus_icon.png" BackgroundColor="Transparent" />
+            <Button Grid.Column="3" Clicked="OnProfileNavClicked" Text="Profile" BackgroundColor="Transparent" />
+        </Grid>
+    </Grid>
 </ContentPage>

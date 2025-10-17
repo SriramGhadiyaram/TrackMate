@@ -1,57 +1,66 @@
-<?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+﻿<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="ServiceTrack.CustomerHomePage"
-             Title="Customer Dashboard">
+             Title="Customer Home"
+             BackgroundColor="PeachPuff">
 
-    <!-- Gradient Background -->
-    <ContentPage.Background>
-        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-            <GradientStop Color="#3B82F6" Offset="0.0"/>
-            <GradientStop Color="#9333EA" Offset="1.0"/>
-        </LinearGradientBrush>
-    </ContentPage.Background>
+    <Grid RowDefinitions="Auto,*,Auto" Padding="25" RowSpacing="25">
 
-    <ScrollView>
-        <VerticalStackLayout Padding="25" Spacing="20">
+        <!-- Header -->
+        <Frame Grid.Row="0"
+               CornerRadius="20"
+               HasShadow="True"
+               BackgroundColor="White"
+               Padding="20"
+               Margin="0,40,0,0"
+               VerticalOptions="Start"
+               HorizontalOptions="FillAndExpand">
+            <VerticalStackLayout Spacing="10" HorizontalOptions="Center">
+                <Label Text="👋 Welcome!"
+                       FontSize="28"
+                       FontAttributes="Bold"
+                       TextColor="#222"
+                       HorizontalOptions="Center" />
+                <BoxView HeightRequest="2"
+                         WidthRequest="80"
+                         Color="#0078D4"
+                         HorizontalOptions="Center" />
+                <Label Text="Glad to see you again!"
+                       FontSize="16"
+                       TextColor="#555"
+                       HorizontalOptions="Center" />
+            </VerticalStackLayout>
+        </Frame>
 
-            <!-- Header -->
-            <Label Text="Welcome, Customer!" 
-                   FontSize="28" 
-                   FontAttributes="Bold"
-                   HorizontalOptions="Center"
-                   TextColor="White"/>
+        <!-- Main Content -->
+        <VerticalStackLayout Grid.Row="1"
+                             HorizontalOptions="Center"
+                             Spacing="25">
 
-            <!-- Card for Actions -->
-            <Frame CornerRadius="25" 
-                   HasShadow="True" 
-                   BackgroundColor="White"
-                   Padding="20"
-                   Margin="0,10,0,0">
-
-                <VerticalStackLayout Spacing="15">
-
-                    <!-- Track Requests Button -->
-                    <Button Text="Track My Requests"
-        Clicked="OnTrackRequestsClicked"
-        BackgroundColor="#4F46E5"
-        TextColor="White"
-        CornerRadius="20"
-        HeightRequest="50"
-        FontAttributes="Bold"/>
-
-
-                    <!-- Placeholder for future features -->
-                    <Button Text="Other Options"
-                            BackgroundColor="#9333EA"
-                            TextColor="White"
-                            CornerRadius="20"
-                            HeightRequest="50"
-                            FontAttributes="Bold"
-                            IsEnabled="False"/>
-
-                </VerticalStackLayout>
+            <Frame CornerRadius="15"
+                   HasShadow="True"
+                   Padding="0"
+                   BackgroundColor="#0078D4"
+                   WidthRequest="250"
+                   HeightRequest="55">
+                <Button Text="🚀 Track My Requests"
+                        TextColor="White"
+                        FontSize="18"
+                        FontAttributes="Bold"
+                        BackgroundColor="Transparent"
+                        Clicked="OnTrackRequestsClicked" />
             </Frame>
+
+            <BoxView HeightRequest="2" Color="#E0E0E0" />
         </VerticalStackLayout>
-    </ScrollView>
+
+        <!-- Footer (sticks to bottom) -->
+        <Label Grid.Row="2"
+               Text="ServiceTrack | Your requests, simplified"
+               FontSize="14"
+               TextColor="#777"
+               HorizontalOptions="Center"
+               VerticalOptions="End"
+               Margin="0,10,0,20"/>
+    </Grid>
 </ContentPage>

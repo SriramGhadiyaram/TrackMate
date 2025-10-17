@@ -8,7 +8,7 @@
     <ContentPage.Background>
         <!-- Elegant Gradient Background -->
         <LinearGradientBrush EndPoint="0,1">
-            <GradientStop Color="#6a11cb" Offset="0.0" />
+            <GradientStop Color="LightSkyBlue" Offset="0.0" />
             <GradientStop Color="#2575fc" Offset="1.0" />
         </LinearGradientBrush>
     </ContentPage.Background>

@@ -2,26 +2,128 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="ServiceTrack.TrackRequestsPage"
-             Title="TrackRequestsPage">
-    <VerticalStackLayout Padding="20">
-        <Label Text="Your Service Requests"
-               FontSize="22"
-               HorizontalOptions="Center" />
+             Title="Track Service Requests">
 
-        <CollectionView x:Name="RequestsList" Margin="0,10,0,0">
-            <CollectionView.ItemTemplate>
-                <DataTemplate>
-                    <Frame BorderColor="Gray" CornerRadius="10" Padding="10" Margin="5">
-                        <VerticalStackLayout>
-                            <Label Text="{Binding Title}" FontSize="18" FontAttributes="Bold"/>
-                            <Label Text="{Binding Description}" FontSize="14"/>
-                            <Label Text="{Binding Status}" 
-                                   FontSize="14" 
-                                   TextColor="Blue"/>
-                        </VerticalStackLayout>
-                    </Frame>
-                </DataTemplate>
-            </CollectionView.ItemTemplate>
-        </CollectionView>
-    </VerticalStackLayout>
+    <ScrollView>
+        <VerticalStackLayout Padding="20"
+                             Spacing="15"
+                             BackgroundColor="#FAF8F0">
+
+            <!-- Page Title -->
+            <Label Text="Your Service Requests"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   TextColor="#2C3E50"
+                   Margin="0,10,0,20"/>
+
+            <!-- List of Requests -->
+            <CollectionView x:Name="RequestsList" SelectionMode="None">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Margin="5"
+                               Padding="15"
+                               CornerRadius="15"
+                               HasShadow="True"
+                               BackgroundColor="White"
+                               BorderColor="#E0E0E0">
+
+                            <VerticalStackLayout Spacing="8">
+
+                                <!-- Item name & description -->
+                                <Label Text="{Binding ItemName}" 
+                                       FontSize="18"
+                                       FontAttributes="Bold"
+                                       TextColor="#2C3E50" />
+                                <Label Text="{Binding Description}" 
+                                       FontSize="14"
+                                       TextColor="#7F8C8D" />
+
+                                <!-- Status -->
+                                <HorizontalStackLayout Spacing="5">
+                                    <Label Text="Status:" 
+                                           FontAttributes="Bold"
+                                           TextColor="#2C3E50"/>
+                                    <Label Text="{Binding Status}" 
+                                           TextColor="{Binding StatusColor}" 
+                                           FontAttributes="Bold"/>
+                                </HorizontalStackLayout>
+
+                                <!-- Deadline -->
+                                <HorizontalStackLayout Spacing="5">
+                                    <Label Text="Deadline:" 
+                                           FontAttributes="Bold"
+                                           TextColor="#2C3E50"/>
+                                    <Label Text="{Binding DeadlineString}" 
+                                           TextColor="{Binding DeadlineColor}" />
+                                </HorizontalStackLayout>
+
+                                <!-- Payment Details -->
+                                <Frame BackgroundColor="#F8F9FA"
+                                       Padding="10"
+                                       CornerRadius="10"
+                                       BorderColor="#D0D0D0">
+                                    <VerticalStackLayout Spacing="5">
+
+                                        <Label Text="Payment Details" 
+                                               FontAttributes="Bold"
+                                               TextColor="#2C3E50"
+                                               FontSize="16"/>
+
+                                        <HorizontalStackLayout>
+                                            <Label Text="Total: ₹" FontAttributes="Bold" TextColor="Black"/>
+                                            <Label Text="{Binding TotalAmount}" TextColor="DeepSkyBlue" />
+                                        </HorizontalStackLayout>
+
+                                        <HorizontalStackLayout>
+                                            <Label Text="Advance Paid: ₹" FontAttributes="Bold" TextColor="Black"/>
+                                            <Label Text="{Binding AdvancePaid}" TextColor="Green" />
+                                        </HorizontalStackLayout>
+
+                                        <HorizontalStackLayout>
+                                            <Label Text="Balance: ₹" FontAttributes="Bold" TextColor="Black"/>
+                                            <Label Text="{Binding Balance}" TextColor="Red" />
+                                        </HorizontalStackLayout>
+                                    </VerticalStackLayout>
+                                </Frame>
+
+                                <!-- Shopkeeper Details -->
+                                <Frame BackgroundColor="#F1F8E9"
+                                       Padding="10"
+                                       CornerRadius="10"
+                                       BorderColor="#BDBDBD">
+                                    <VerticalStackLayout Spacing="5">
+                                        <Label Text="Shopkeeper Details" 
+                                               FontAttributes="Bold"
+                                               FontSize="16"
+                                               TextColor="#2E7D32"/>
+
+                                        <Label Text="{Binding ShopkeeperName, StringFormat='Name: {0}'}" 
+                                               FontSize="14"
+                                               TextColor="#333"/>
+
+                                        <HorizontalStackLayout Spacing="5" VerticalOptions="Center">
+                                            <Label Text="Phone: " FontAttributes="Bold" TextColor="Black" />
+                                            <Label Text="{Binding ShopkeeperPhone}" 
+                                                   FontSize="14"
+                                                   TextColor="Blue" />
+                                            <Button Text="Copy"
+                                                    FontSize="12"
+                                                    Padding="0,0"
+                                                    CommandParameter="{Binding ShopkeeperPhone}"
+                                                    Clicked="OnCopyPhoneClicked"
+                                                    BackgroundColor="#0078D7"
+                                                    TextColor="White"
+                                                    CornerRadius="5" />
+                                        </HorizontalStackLayout>
+                                    </VerticalStackLayout>
+                                </Frame>
+
+                            </VerticalStackLayout>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>

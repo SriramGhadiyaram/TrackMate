@@ -29,6 +29,7 @@ namespace ServiceTrack.Models
 
         [MaxLength(20)]
         public string Role { get; set; } = string.Empty;
+        public string? BusinessName { get; internal set; }
     }
 }
 

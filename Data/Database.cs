@@ -1,5 +1,7 @@
 ﻿using SQLite;
 using ServiceTrack.Models;
+using System.Collections.Generic;
+using System.Threading.Tasks;
 
 namespace ServiceTrack.Data
 {
@@ -20,6 +22,7 @@ namespace ServiceTrack.Data
         // =====================
         // USER TABLE OPERATIONS
         // =====================
+
         // Login using phone number and password
         public Task<User> GetUserByPhoneAndPasswordAsync(string phone, string password)
         {
@@ -36,6 +39,7 @@ namespace ServiceTrack.Data
                 .FirstOrDefaultAsync();
         }
 
+        // Save or update user record
         public Task<int> SaveUserAsync(User user)
         {
             if (user.Id != 0)
@@ -54,6 +58,33 @@ namespace ServiceTrack.Data
         public Task<List<User>> GetAllUsersAsync()
         {
             return _db.Table<User>().ToListAsync();
+        }
+
+        // ✅ Fetch user by ID (for Profile page)
+        public Task<User> GetUserByIdAsync(int userId)
+        {
+            return _db.Table<User>()
+                .Where(u => u.Id == userId)
+                .FirstOrDefaultAsync();
+        }
+
+        // ✅ Update only the password (for Profile page)
+        public async Task<int> UpdateUserPasswordAsync(int userId, string newPassword)
+        {
+            var user = await GetUserByIdAsync(userId);
+            if (user != null)
+            {
+                user.Password = newPassword;
+                return await _db.UpdateAsync(user);
+            }
+            return 0;
+        }
+
+        // ✅ Optional helper: get any available user (used in ProfilePage sample)
+        public Task<User> GetLoggedInUserAsync()
+        {
+            // NOTE: Replace with your own session logic if available
+            return _db.Table<User>().FirstOrDefaultAsync();
         }
 
         // =====================
@@ -106,5 +137,20 @@ namespace ServiceTrack.Data
         {
             return _db.DeleteAsync(request);
         }
+
+        // Update an existing user
+        public Task<int> UpdateUserAsync(User user)
+        {
+            return _db.UpdateAsync(user);
+        }
+        public async Task<List<Service>> GetServicesByPhoneAsync(string phone)
+        {
+            return await _db.Table<Service>()
+                .Where(s => s.ShopkeeperPhone == phone)
+                .ToListAsync();
+        }
+
+
+
     }
 }

@@ -1,4 +1,4 @@
-using CommunityToolkit.Maui.Alerts;
+﻿using CommunityToolkit.Maui.Alerts;
 using CommunityToolkit.Maui.Core;
 using CommunityToolkit.Maui.Views;
 using ServiceTrack.Models;
@@ -20,12 +20,10 @@ public partial class ServiceListPage : ContentPage
     {
         base.OnAppearing();
 
-        // Load services for the current shopkeeper
         services = (await App.Database.GetServicesAsync())
             .Where(s => s.ShopkeeperName == _currentShopkeeper.Username)
             .ToList();
 
-        // Update StatusColor and DeadlineColor for visual cues
         foreach (var s in services)
         {
             s.StatusColor = GetStatusColor(s.Status);
@@ -34,7 +32,6 @@ public partial class ServiceListPage : ContentPage
 
         ServicesCollection.ItemsSource = services;
 
-        // Notify shopkeeper if any deadline is near
         foreach (var s in services)
         {
             if ((s.Deadline - DateTime.Now).TotalDays <= 1)
@@ -42,38 +39,13 @@ public partial class ServiceListPage : ContentPage
         }
     }
 
-    private void OnServiceSelected(object sender, SelectionChangedEventArgs e)
+    // ✅ New event handler for button click
+    private void OnViewDetailsClicked(object sender, EventArgs e)
     {
-        if (e.CurrentSelection.FirstOrDefault() is Service selectedService)
+        if (sender is Button button && button.CommandParameter is Service selectedService)
         {
-            // Show detailed popup
             var popup = new ServiceDetailPopup(selectedService);
             this.ShowPopup(popup);
-
-            // Clear selection so user can reselect same item if needed
-            ((CollectionView)sender).SelectedItem = null;
-        }
-    }
-
-    private async Task ShowServiceDetailsPopup(Service service)
-    {
-        var action = await DisplayActionSheet(
-            $"Service: {service.ItemName}",
-            "Cancel",
-            null,
-            "Pending", "In Progress", "Completed"
-        );
-
-        if (action != "Cancel" && action != service.Status)
-        {
-            service.Status = action;
-            await App.Database.SaveServiceAsync(service);
-
-            // Notify customer of status change
-            ShowToast($"Customer {service.CustomerName} notified: Status changed to {service.Status}");
-
-            // Refresh list
-            OnAppearing();
         }
     }
 

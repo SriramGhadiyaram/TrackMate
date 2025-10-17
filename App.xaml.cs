@@ -10,6 +10,7 @@ public partial class App : Application
 
     // Currently logged-in user
     public static User CurrentUser { get; set; }
+    public static string LoggedInPhone { get; set; } // Store logged-in user's phone
 
     public App()
     {
@@ -22,7 +23,7 @@ public partial class App : Application
         // ===========================
         // Seed dummy users (only once)
         // ===========================
-        // Check if users exist before seeding
+        // Check if users exist before seeding 
         Task.Run(async () =>
         {
             var users = await Database.GetAllUsersAsync();

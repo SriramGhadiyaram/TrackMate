@@ -18,7 +18,7 @@ public partial class ServiceDetailPopup : Popup
         ItemNameLabel.Text = service.ItemName;
         CustomerNameLabel.Text = $"Customer: {service.CustomerName}";
         CustomerPhoneLabel.Text = $"Phone: {service.CustomerPhone}";
-        DescriptionLabel.Text = service.Description; // keep original formatting
+        DescriptionLabel.Text = service.Description;
         TotalAmountLabel.Text = $"Total: ₹{service.TotalAmount}";
         AdvanceLabel.Text = $"Advance Paid: ₹{service.AdvancePaid}";
         RemainingLabel.Text = $"Remaining: ₹{service.Balance}";

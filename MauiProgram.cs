@@ -1,5 +1,11 @@
-﻿using Microsoft.Extensions.Logging;
-using CommunityToolkit.Maui;
+﻿using CommunityToolkit.Maui;
+using Microsoft.Extensions.Logging;
+using SkiaSharp.Views.Maui.Controls.Hosting;
+using Microcharts.Maui;
+using Microsoft.Maui;
+using Microsoft.Maui.Hosting;
+using LiveChartsCore;
+using LiveChartsCore.SkiaSharpView.Maui;
 
 namespace ServiceTrack
 {
@@ -17,6 +23,9 @@ namespace ServiceTrack
                 });
 
             builder.UseMauiApp<App>()
+                 .UseLiveCharts()   
+                .UseSkiaSharp()
+                   .UseSkiaSharp(true)
                    .UseMauiCommunityToolkit();
 
 

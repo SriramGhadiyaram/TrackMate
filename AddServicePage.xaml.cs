@@ -54,6 +54,7 @@ public partial class AddServicePage : ContentPage
             Deadline = DeadlinePicker.Date,
             Status = "Pending",
             ShopkeeperName = _currentShopkeeper.Username,
+            ShopkeeperPhone = _currentShopkeeper.Phone,
             CreatedAt = DateTime.Now // optional if you have a field in your Service model
         };
 

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:lc="clr-namespace:LiveChartsCore.SkiaSharpView.Maui;assembly=LiveChartsCore.SkiaSharpView.Maui"
+    x:Class="ServiceTrack.AnalyticsPage"
+    BackgroundColor="LightSkyBlue"
+    Title="Service Analytics">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="25" Padding="20">
+
+            <!-- Header -->
+            <Label Text="📊 Service Analytics"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   TextColor="#1E293B"
+                   HorizontalOptions="Center" />
+
+            <!-- Counters -->
+            <Frame Padding="15" BackgroundColor="Black" CornerRadius="20" HasShadow="True">
+                <Grid ColumnDefinitions="*,*,*" RowDefinitions="Auto">
+
+                    <VerticalStackLayout Grid.Column="0" HorizontalOptions="Center">
+                        <Label Text="Completed" FontSize="16" TextColor="#10B981" />
+                        <Label x:Name="CompletedLabel" FontSize="24" FontAttributes="Bold" TextColor="#10B981" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Grid.Column="1" HorizontalOptions="Center">
+                        <Label Text="In Progress" FontSize="16" TextColor="#3B82F6" />
+                        <Label x:Name="InProgressLabel" FontSize="24" FontAttributes="Bold" TextColor="#3B82F6" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Grid.Column="2" HorizontalOptions="Center">
+                        <Label Text="Pending" FontSize="16" TextColor="#F59E0B" />
+                        <Label x:Name="PendingLabel" FontSize="24" FontAttributes="Bold" TextColor="#F59E0B" />
+                    </VerticalStackLayout>
+
+                </Grid>
+            </Frame>
+
+            <!-- Pie Chart -->
+            <Frame Padding="10" BackgroundColor="Black" CornerRadius="20" HasShadow="True">
+                <lc:PieChart x:Name="ServicePieChart"
+                             HeightRequest="300"
+                             LegendPosition="Right"
+                             BackgroundColor="PeachPuff" />
+            </Frame>
+
+            <!-- Bar Chart -->
+            <Frame Padding="10" BackgroundColor="Black" CornerRadius="20" HasShadow="True">
+                <lc:CartesianChart x:Name="ServiceBarChart"
+                                   HeightRequest="300"
+                                   BackgroundColor="PeachPuff"
+                                   LegendPosition="Right" />
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

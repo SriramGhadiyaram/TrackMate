@@ -6,7 +6,8 @@
              Title="My Services">
 
     <ScrollView>
-        <VerticalStackLayout Padding="20" Spacing="15">
+        <VerticalStackLayout Padding="20" Spacing="15"
+                             BackgroundColor="AntiqueWhite">
 
             <!-- Header -->
             <Label Text="My Services"
@@ -17,8 +18,7 @@
 
             <!-- Services Collection -->
             <CollectionView x:Name="ServicesCollection"
-                            SelectionMode="Single"
-                            SelectionChanged="OnServiceSelected">
+                            SelectionMode="None">
 
                 <CollectionView.ItemTemplate>
                     <DataTemplate>
@@ -41,17 +41,26 @@
                                        FontSize="16"
                                        TextColor="#6B7280"/>
 
-                                <!-- Status with dynamic color -->
+                                <!-- Status -->
                                 <Label Text="{Binding Status}"
                                        FontSize="14"
                                        FontAttributes="Bold"
                                        TextColor="{Binding StatusColor}"/>
 
-                                <!-- Deadline with dynamic color -->
+                                <!-- Deadline -->
                                 <Label Text="{Binding DeadlineString}"
                                        FontSize="14"
                                        FontAttributes="Bold"
                                        TextColor="{Binding DeadlineColor}"/>
+
+                                <!-- View Details Button -->
+                                <Button Text="View Details"
+                                        BackgroundColor="#4F46E5"
+                                        TextColor="White"
+                                        CornerRadius="12"
+                                        HeightRequest="40"
+                                        CommandParameter="{Binding .}"
+                                        Clicked="OnViewDetailsClicked"/>
                             </VerticalStackLayout>
                         </Frame>
                     </DataTemplate>
