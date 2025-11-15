@@ -44,7 +44,7 @@
             <!-- Gradient header -->
             <LinearGradientBrush x:Key="HeaderGradient" StartPoint="0,0" EndPoint="1,1">
                 <GradientStop Color="LightCyan" Offset="0.0" />
-                <GradientStop Color="{StaticResource Primary1}" Offset="1.0" />
+                <GradientStop Color="MistyRose" Offset="1.0" />
             </LinearGradientBrush>
         </ResourceDictionary>
     </ContentPage.Resources>
