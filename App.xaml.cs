@@ -6,7 +6,7 @@ namespace ServiceTrack;
 public partial class App : Application
 {
     // Database instance
-    public static Database Database { get; private set; }
+    public static Database Database { get; private set; } = null!;
 
     // Currently logged-in user
     public static User? CurrentUser { get; set; }
@@ -23,7 +23,7 @@ public partial class App : Application
         // Start UI FIRST (never block UI thread)
         MainPage = new NavigationPage(new LoginPage());
 
-        // Run seeding safely AFTER UI is ready
+        // Run background tasks AFTER UI is ready
         Dispatcher.Dispatch(async () =>
         {
             await SeedUsersAsync();
